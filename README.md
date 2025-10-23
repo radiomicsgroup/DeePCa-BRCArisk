@@ -104,7 +104,19 @@ def forward(self, [...]):
     return logits
 ```
 
+## Explainability
+1. Attention maps extraction: refer to `CLAM/create_heatmaps.py` in [CLAM](http://github.com/mahmoodlab/CLAM) repository
+2. Connected components: run `utils/connected_components.py`
+3. Nuclear features extraction:
+   - Create a QuPath project and load your WSIs
+   - Color deconvolve a representative image and modify vectors values in `utils/run_and_export_cell_detection_measurements.groovy`
+   - Run `utils/run_and_export_cell_detection_measurements.groovy` (cell segmentation parameters may need finetuning for particular sets of WSIs)
+4. Associate cells to corresponding tiles and attention score: `utils/extract_features_attention.py` (dependency: [CLAM/utils](http://github.com/mahmoodlab/CLAM))
+
 ## Reference
+If you find our work useful in your research or if you use parts of this code please consider citing:
+
+C. Macarro, P. Cresta-Morgado, E. Castro, et al. Deep learning-based pathology biomarker predicts BRCA1/2 status and prognosis in prostate cancer. _Under Review_ 
 
 ## License
 This repository is distributed under the **Attribution-NonCommercial-ShareAlike 4.0 International license** ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0)). Copyright (c) 2025, Fundació Privada Institut d’Investigació Oncològica de Vall d’Hebron (Vall d'Hebron Institute of Oncology (VHIO), Barcelona, Spain). All rights reserved. See licence here: [LICENSE.txt](LICENSE.txt) 
