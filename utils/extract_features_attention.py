@@ -17,7 +17,7 @@ device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
 def distance(p0, p1):
     return sqrt((p0[0] - p1[0])**2 + (p0[1] - p1[1])**2)
 
-def getFeaturesAttention(mycsv,info,slides_info,feats_dir,ckpt_path,emb_dim,target_label, output):
+def getFeaturesAttention(mycsv,info,feats_dir,ckpt_path,emb_dim,target_label, output):
     ### Load CSV files and create an array of cell areas and cell positions
     print('')
     print('     ... loading file {} and stacking cell sizes and cell positions ...'.format(mycsv))
@@ -112,8 +112,7 @@ if __name__ == "__main__":
     ### Print help and parse arguments
     parser = argparse.ArgumentParser(description='Compare morphology features in high/low attention tiles')
     parser.add_argument('csv_file', help='path to CSV file storing the cell segmentation information. This code expect a CSV file containing the following columns: -- columns with variable name "Nucleus: *", where different nucleus measurements from all detected cells are reported, -- columns with variable names "Centroid X µm" and "Centroid Y µm", storing the position of cells (in um) along the X (horizontal, i.e. image width) and Y (vertical, i.e. image height) direction')
-    parser.add_argument('info_file', help='path to CSV containing slides id and target labels.')
-    parser.add_argument('slide_file', help='path to CSV containing locations of original slides.')
+    parser.add_argument('info_file', help='path to CSV containing slides id, target labels and locations of original slides.')
     parser.add_argument('feats_dir', help='directory where all featues .h5 files are stored.')
     parser.add_argument('chkp', help='model checkpoint for which attentions have been calculated.')
     parser.add_argument('emb_dim', help='dimensions of the model embeddings')
@@ -126,9 +125,8 @@ if __name__ == "__main__":
     feats_dir = args.feats_dir
     model_ckp = args.chkp
     emb_dim = int(args.emb_dim)
-    slides_info = args.slide_file
     out = args.output
     target = args.target_label
 
-    getFeaturesAttention(csv,info,slides_info,feats_dir,model_ckp,emb_dim,target, out)
+    getFeaturesAttention(csv,info,feats_dir,model_ckp,emb_dim,target, out)
 	
