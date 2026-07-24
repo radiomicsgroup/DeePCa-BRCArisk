@@ -29,7 +29,7 @@ We provide scripts to extract features embeddings using different foundation mod
 To create cross-validation splits maintaining even cohorts distribution use `run_create_splits.sh` (dependency: [CLAM/create_splits_seq.py](http://github.com/mahmoodlab/CLAM))
 
 #### Multiple instance learning
-To train/evaluate using CLAM or ABMIL, refer to the [CLAM](http://github.com/mahmoodlab/CLAM) repository and set _model_type_ option _clam_sb_ or _mil_, respectively.
+To train/evaluate using CLAM or MIL, refer to the [CLAM](http://github.com/mahmoodlab/CLAM) repository and set _model_type_ option _clam_sb_ or _mil_, respectively.
 
 #### Linear probing
 We provide `linear_probe.py` to train and evaluate a linear model given slide-level feature embeddings. (Partly developed with code from the [TITAN](https://github.com/mahmoodlab/TITAN) repository).
@@ -51,7 +51,7 @@ python linear_probe.py path/to/slides_info.csv \
 ```
 
 #### Finetuning
-Refer to the [Prov-GigaPath](github.com/prov-gigapath/prov-gigapath) repository to finetune the Prov-GigaPath slide-level foundation model.
+Refer to the [Prov-GigaPath](https://github.com/prov-gigapath/prov-gigapath) repository to finetune the Prov-GigaPath slide-level foundation model.
 We adapt their finetuning receipt as follows to finetune PRISM and TITAN foundation models.
 
 Create an encoder selector function in the ClassificationHead class.
