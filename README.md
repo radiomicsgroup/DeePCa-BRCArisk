@@ -113,6 +113,27 @@ def forward(self, [...]):
    - Run `utils/run_and_export_cell_detection_measurements.groovy` (cell segmentation parameters may need finetuning for particular sets of WSIs)
 4. Associate cells to corresponding tiles and attention score: `utils/extract_features_attention.py` (dependency: [CLAM/utils](http://github.com/mahmoodlab/CLAM))
 
+## Requirements
+
+**Hardware**
+- For feature extraction: NVIDIA GPU with ≥ 16 GB VRAM.
+
+**Software**
+- Linux, Python 3.10, CUDA 12.x
+- [OpenSlide](https://openslide.org/) system library (`sudo apt install openslide-tools`)
+
+**Installation**
+```bash
+conda create -n brcarisk python=3.10 -y
+conda activate brcarisk
+pip install -r requirements.txt
+pip install flash-attn --no-build-isolation
+```
+
+**Model weights**
+- Prov-GigaPath: request access on [Hugging Face](https://huggingface.co/prov-gigapath/prov-gigapath), then log in with `huggingface-cli login`.
+- DeePCa-BRCArisk classifier and decision threshold: download from the [latest release](../../releases) and place them in `checkpoints/`.
+
 ## Reference
 If you find our work useful in your research or if you use parts of this code please consider citing:
 
