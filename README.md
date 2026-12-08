@@ -132,7 +132,7 @@ pip install flash-attn --no-build-isolation
 
 **Model weights**
 - Prov-GigaPath: request access on [Hugging Face](https://huggingface.co/prov-gigapath/prov-gigapath), then log in with `huggingface-cli login`.
-- DeePCa-BRCArisk classifier and decision threshold: download from the [latest release](../../releases) and place them in `checkpoints/`.
+- DeePCa-BRCArisk classifier weights will be made available as a versioned release of this repository (archived on Zenodo) upon publication.
 
 ## Reference
 If you find our work useful in your research or if you use parts of this code please consider citing:
